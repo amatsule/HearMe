@@ -239,8 +239,10 @@ function buildDictionary(recordings: ManifestEntry[]): DictionaryEntry[] {
 }
 
 async function main(): Promise<void> {
-  const envFile = join(REPO_ROOT, '.env.local');
-  if (existsSync(envFile)) process.loadEnvFile(envFile);
+  for (const name of ['.env.local', '.env']) {
+    const envFile = join(REPO_ROOT, name);
+    if (existsSync(envFile)) process.loadEnvFile(envFile);
+  }
 
   const { values } = parseArgs({
     options: {

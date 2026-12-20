@@ -20,10 +20,10 @@ Requires Node.js 20+.
 
 ```bash
 npm install
-cp .env.example .env.local   # then paste your Gemini API key into .env.local
+cp .env.example .env.local   # then paste your Gemini API key into .env.local (or .env)
 ```
 
-`.env.local` is git-ignored. Never commit API keys.
+`.env.local` and `.env` are git-ignored. Never commit API keys.
 
 ```bash
 npm test          # unit tests
