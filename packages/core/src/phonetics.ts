@@ -3,11 +3,12 @@ export type Language = 'ru' | 'es';
 /** A word as a list of phoneme symbols, e.g. "дом" → ["d", "a", "m"]. */
 export type PhonemeWord = string[];
 
-// Simplified, stress-agnostic mapping. Unstressed "о" sounds like "а" (akanye), and
-// iotated vowels drop the /j/ because the child's errors are about consonants.
+// Simplified, stress-agnostic mapping. Iotated vowels drop the /j/ because the child's errors
+// are about consonants. Unstressed "о"≈"а" (akanye) is handled as a cheap vowel substitution
+// during matching, so "о" stays /o/ here and Cyrillic transcriptions of Spanish words still match.
 const RU_MAP: Record<string, string[]> = {
   а: ['a'], б: ['b'], в: ['v'], г: ['g'], д: ['d'], е: ['e'], ё: ['o'], ж: ['ʒ'],
-  з: ['z'], и: ['i'], й: ['j'], к: ['k'], л: ['l'], м: ['m'], н: ['n'], о: ['a'],
+  з: ['z'], и: ['i'], й: ['j'], к: ['k'], л: ['l'], м: ['m'], н: ['n'], о: ['o'],
   п: ['p'], р: ['r'], с: ['s'], т: ['t'], у: ['u'], ф: ['f'], х: ['x'], ц: ['ts'],
   ч: ['tʃ'], ш: ['ʃ'], щ: ['ʃ'], ъ: [], ы: ['i'], ь: [], э: ['e'], ю: ['u'], я: ['a'],
 };

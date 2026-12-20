@@ -154,14 +154,16 @@ async function evaluateOne(
     mime_type: geminiMimeType(rec.mimeType),
   };
   const system = systemPrompt(profile);
+  // "hear>rerank" uses one model for listening and another for the text-only re-ranking step.
+  const [hearModel = model, rerankModel = hearModel] = model.split('>');
 
   if (approach === 'A' || approach === 'A0') {
     const task = approach === 'A' ? `${INTERPRET_TASK}\n\n${vocabularyBlock(dictionary)}` : INTERPRET_TASK;
-    const call = await gemini.json<Interpretation>(model, system, [audio, { type: 'text', text: task }], interpretationSchema);
+    const call = await gemini.json<Interpretation>(hearModel, system, [audio, { type: 'text', text: task }], interpretationSchema);
     return toResult(base, [call], call.data, call.data.heard);
   }
 
-  const verbatim = await gemini.json<{ heard: string }>(model, system, [audio, { type: 'text', text: VERBATIM_TASK }], verbatimSchema);
+  const verbatim = await gemini.json<{ heard: string }>(hearModel, system, [audio, { type: 'text', text: VERBATIM_TASK }], verbatimSchema);
   const local = generateCandidates(verbatim.data.heard, dictionary, profile.rules, { limit: 8 });
   const rerankTask = [
     `Literal transcription of what he said: "${verbatim.data.heard}"`,
@@ -171,7 +173,7 @@ async function evaluateOne(
     INTERPRET_TASK.replace('The audio is a short utterance by him. ', ''),
     'Set "heard" to the literal transcription above.',
   ].join('\n');
-  const rerank = await gemini.json<Interpretation>(model, system, [{ type: 'text', text: rerankTask }], interpretationSchema);
+  const rerank = await gemini.json<Interpretation>(rerankModel, system, [{ type: 'text', text: rerankTask }], interpretationSchema);
   return toResult(base, [verbatim, rerank], rerank.data, verbatim.data.heard);
 }
 

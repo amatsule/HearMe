@@ -74,7 +74,7 @@ npm run spike:eval -- --category ru --limit 5 --approaches A   # quick, cheap te
 
 | Option | Default | Meaning |
 |---|---|---|
-| `--models` | `HEARME_MODELS` | Comma-separated Gemini models |
+| `--models` | `HEARME_MODELS` | Comma-separated Gemini models. `hear>rerank` (e.g. `gemini-helium>gemini-3.5-flash-lite`) uses different models for the two steps of approach B |
 | `--approaches` | `A,A0,B` | `A` audio + vocabulary · `A0` audio without vocabulary · `B` verbatim → rule-based candidates → re-ranking |
 | `--category` | all | `ru`, `es`, `mixed` or `custom` |
 | `--limit` | all | Only the first N recordings |

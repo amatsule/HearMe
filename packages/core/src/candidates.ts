@@ -52,6 +52,17 @@ function wordsWithLanguage(text: string, lang?: Language): { lang: Language; pho
 /** Cost of a sound change explained by one of the child's rules (a full mismatch costs 1). */
 const RULE_COST = 0.05;
 
+/** Vowels that are easily confused in transcription (e.g. Russian unstressed о≈а). */
+const SIMILAR_VOWEL_COST = 0.3;
+const SIMILAR_VOWELS = new Set(['a:o', 'o:a', 'e:i', 'i:e', 'o:u', 'u:o']);
+
+function substitutionCost(target: TargetPhoneme, heard: string): number {
+  if (heard === target.ph) return 0;
+  if (target.variants.has(heard)) return RULE_COST;
+  if (SIMILAR_VOWELS.has(`${target.ph}:${heard}`)) return SIMILAR_VOWEL_COST;
+  return 1;
+}
+
 /** A target phoneme with the variants the child's rules allow for it at this position. */
 interface TargetPhoneme {
   ph: string;
@@ -84,8 +95,7 @@ function ruleAwareDistance(target: TargetPhoneme[], heard: readonly string[]): n
     const deleteCost = t.droppable ? RULE_COST : 1;
     const cur = [prev[0]! + deleteCost];
     for (let j = 1; j <= heard.length; j++) {
-      const h = heard[j - 1]!;
-      const subCost = h === t.ph ? 0 : t.variants.has(h) ? RULE_COST : 1;
+      const subCost = substitutionCost(t, heard[j - 1]!);
       cur[j] = Math.min(prev[j]! + deleteCost, cur[j - 1]! + 1, prev[j - 1]! + subCost);
     }
     prev = cur;

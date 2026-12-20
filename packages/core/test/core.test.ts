@@ -4,8 +4,8 @@ import { applyRules, generateCandidates, normalizeForCompare, toPhonemes, type S
 const dToK: SubstitutionRule[] = [{ from: 'd', to: 'k' }];
 
 describe('toPhonemes', () => {
-  it('maps Russian letters, reducing о to a', () => {
-    expect(toPhonemes('дом', 'ru')).toEqual([['d', 'a', 'm']]);
+  it('maps Russian letters', () => {
+    expect(toPhonemes('дом', 'ru')).toEqual([['d', 'o', 'm']]);
   });
 
   it('handles Spanish digraphs and soft c/g', () => {
@@ -17,7 +17,7 @@ describe('toPhonemes', () => {
   });
 
   it('detects the language per word in mixed sentences', () => {
-    expect(toPhonemes('Я хочу agua')).toEqual([['a'], ['x', 'a', 'tʃ', 'u'], ['a', 'g', 'u', 'a']]);
+    expect(toPhonemes('Я хочу agua')).toEqual([['a'], ['x', 'o', 'tʃ', 'u'], ['a', 'g', 'u', 'a']]);
   });
 });
 
@@ -71,6 +71,17 @@ describe('generateCandidates', () => {
       { text: 'mesa', lang: 'es' as const },
     ];
     expect(generateCandidates('kame', dict, dToK)[0]?.entry.text).toBe('dame');
+  });
+
+  it('treats Russian unstressed о≈а as a near-match', () => {
+    const dict = [{ text: 'молоко', lang: 'ru' as const }, { text: 'мама', lang: 'ru' as const }];
+    expect(generateCandidates('малако', dict, [])[0]?.entry.text).toBe('молоко');
+  });
+
+  it('matches Spanish words transcribed in Cyrillic', () => {
+    const rules: SubstitutionRule[] = [{ from: 'g', to: 'k' }];
+    const dict = [{ text: 'кот', lang: 'ru' as const }, { text: 'gato', lang: 'es' as const }];
+    expect(generateCandidates('като', dict, rules)[0]?.entry.text).toBe('gato');
   });
 
   it('ignores rules limited to another language', () => {

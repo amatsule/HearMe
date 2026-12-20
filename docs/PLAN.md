@@ -259,23 +259,32 @@ RLS rule: a user can access rows only for profiles where they are listed in `pro
 Phase 0 is a go/no-go gate. If approaches A and B are not accurate enough, we try the
 phoneme model or matching against his own recordings before building Phases 3–4.
 
-### Phase 0 interim results (Russian, 40 words/phrases, 2026-12-20)
+### Phase 0 interim results (Russian + Spanish, 80 words/phrases, 2026-12-20)
 
-| Model | Approach | Top-1 | Top-3 | Latency | Est. cost / month (100/day) |
-|---|---|---|---|---|---|
-| gemini-3.5-flash-lite | A (audio + vocabulary) | 38 % | 48 % | 1.1 s | $1.7 |
-| gemini-3.5-flash-lite | B (verbatim → rules → re-rank) | 58 % | 78 % | 1.8 s | $2.8 |
-| gemini-helium | A | 75 % | 83 % | 3.0 s | $15.6 |
-| gemini-helium | **B** | **83 %** | **95 %** | 4.7 s | $22.4 |
+Approach B (verbatim transcription → rule-based candidates → re-ranking) with his full sound profile:
 
-- A **complete sound profile matters a lot**. Going from one rule to his full set of
-  substitutions raised helium B from 75/85 % to 83/95 %, and flash-lite B from 38/55 %
-  to 58/78 %. The profile stays private (`tools/spike/data/profile.json`, not committed).
-- Approach **B with gemini-helium already beats the pilot targets** (≥ 60 % top-1, ≥ 80 % top-3),
-  but it is slower than the 3 s goal and costs more than the AI Pro credits at 100 utterances/day.
-- Without a vocabulary (A0) accuracy drops to about 50 %, so the personal dictionary is essential.
-- Still to do: the Spanish and mixed recordings, and a cheaper hybrid (e.g. helium for the
-  verbatim step + flash-lite for re-ranking) to cut cost and latency.
+| Model | ru top-1 / top-3 | es top-1 / top-3 | Latency | Est. cost / month (100/day) |
+|---|---|---|---|---|
+| **gemini-3.5-flash-lite** | 73 % / 95 % | 88 % / 95 % | **1.7 s** | **$2.8** |
+| gemini-helium | 80 % / 90 % | 88 % / 95 % | 4.3 s | $21.9 |
+| helium (listen) + flash-lite (re-rank) | 83 % / 95 % | 75 % / 90 % | 2.8 s | $10.0 |
+
+Approach A (one call with audio + vocabulary) reached at most 75 % / 88 %. Without a
+vocabulary (A0) accuracy was about 50 %.
+
+Findings:
+- **Decision candidate: approach B with gemini-3.5-flash-lite.** It meets every pilot
+  target (≥ 60 % top-1, ≥ 80 % top-3, ≤ 3 s, within the AI Pro credits). gemini-helium
+  is not better enough to justify 8× the cost and 2.5× the latency. It could serve as an
+  optional "try harder" fallback after ✗.
+- **The sound profile and the rule-aware matcher matter most.** Accuracy roughly doubled
+  for flash-lite (38 % → 80 % top-1) through the full profile and matching improvements:
+  several alternatives per sound, dropped sounds, near-match for similar vowels, and
+  Spanish words transcribed in Cyrillic. The model choice mattered less.
+- His substitutions are **the same in both languages**, so rules default to "all
+  languages". The profile stays private (`tools/spike/data/profile.json`, not committed).
+- Results come from 40 samples per language, so the numbers vary by about ±7 %.
+- Still to do: the mixed ru+es sentences and spontaneous (Custom) phrases.
 
 ## 11. Success criteria (pilot)
 
