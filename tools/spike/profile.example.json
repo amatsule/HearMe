@@ -1,0 +1,7 @@
+{
+  "childDescription": "a 10-year-old boy who speaks Russian at home and Spanish at school, plus a little English",
+  "rules": [
+    { "from": "d", "to": "k", "position": "any" }
+  ],
+  "notes": "Copy this file to data/profile.json and add more sound substitutions as you discover them. Phonemes: a e i o u b d f g k l m n p r s t v x z j ʃ ʒ tʃ ts ɲ"
+}

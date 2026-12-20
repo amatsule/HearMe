@@ -1,0 +1,20 @@
+{
+  "ru": [
+    "дом", "да", "дай", "дверь", "дедушка", "дерево", "день", "дождь", "друг", "дыня",
+    "вода", "еда", "кровать", "лодка", "подушка", "садик", "сладко", "обед", "завтрак", "мама",
+    "папа", "кот", "собака", "машина", "мяч", "книга", "молоко", "хлеб", "яблоко", "школа",
+    "дай воды", "я хочу пить", "где мама?", "пойдём домой", "можно поиграть?",
+    "мне холодно", "я голодный", "доброе утро", "до свидания", "спокойной ночи"
+  ],
+  "es": [
+    "dame", "dedo", "día", "dos", "diez", "dónde", "duele", "dulce", "dormir", "agua",
+    "nada", "todo", "helado", "cuaderno", "mamá", "papá", "perro", "gato", "casa", "mesa",
+    "libro", "pelota", "escuela", "maestra", "amigo", "comida", "leche", "pan", "baño", "me gusta",
+    "dame agua", "¿dónde está?", "me duele la cabeza", "quiero jugar", "tengo hambre",
+    "buenos días", "hasta luego", "no entiendo", "¿puedo ir al baño?", "¿cómo estás?"
+  ],
+  "mixed": [
+    "Я хочу agua", "Мама, dame el libro", "Где mi pelota?", "Я был в escuela", "Дай мне helado",
+    "Пойдём al parque", "Мой amigo пришёл", "Я хочу dormir", "Это mi casa", "Можно ir al baño?"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "name": "@hearme/spike",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "record": "vite",
+    "eval": "tsx src/evaluate.ts",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@google/genai": "^3.12.0",
+    "@hearme/core": "*"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-basic-ssl": "^2.3.0",
+    "tsx": "^4.23.16",
+    "vite": "^8.4.4"
+  }
+}
