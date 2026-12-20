@@ -13,7 +13,7 @@ export interface SubstitutionRule {
   languages?: Language[];
 }
 
-function positionMatches(position: RulePosition, index: number, length: number): boolean {
+export function positionMatches(position: RulePosition, index: number, length: number): boolean {
   switch (position) {
     case 'start': return index === 0;
     case 'end': return index === length - 1;

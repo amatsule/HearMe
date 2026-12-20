@@ -259,6 +259,24 @@ RLS rule: a user can access rows only for profiles where they are listed in `pro
 Phase 0 is a go/no-go gate. If approaches A and B are not accurate enough, we try the
 phoneme model or matching against his own recordings before building Phases 3–4.
 
+### Phase 0 interim results (Russian, 40 words/phrases, 2026-12-20)
+
+| Model | Approach | Top-1 | Top-3 | Latency | Est. cost / month (100/day) |
+|---|---|---|---|---|---|
+| gemini-3.5-flash-lite | A (audio + vocabulary) | 38 % | 48 % | 1.1 s | $1.7 |
+| gemini-3.5-flash-lite | B (verbatim → rules → re-rank) | 58 % | 78 % | 1.8 s | $2.8 |
+| gemini-helium | A | 75 % | 83 % | 3.0 s | $15.6 |
+| gemini-helium | **B** | **83 %** | **95 %** | 4.7 s | $22.4 |
+
+- A **complete sound profile matters a lot**. Going from one rule to his full set of
+  substitutions raised helium B from 75/85 % to 83/95 %, and flash-lite B from 38/55 %
+  to 58/78 %. The profile stays private (`tools/spike/data/profile.json`, not committed).
+- Approach **B with gemini-helium already beats the pilot targets** (≥ 60 % top-1, ≥ 80 % top-3),
+  but it is slower than the 3 s goal and costs more than the AI Pro credits at 100 utterances/day.
+- Without a vocabulary (A0) accuracy drops to about 50 %, so the personal dictionary is essential.
+- Still to do: the Spanish and mixed recordings, and a cheaper hybrid (e.g. helium for the
+  verbatim step + flash-lite for re-ranking) to cut cost and latency.
+
 ## 11. Success criteria (pilot)
 
 - A caregiver adds 50+ words per language in the browser, and they appear on the phone

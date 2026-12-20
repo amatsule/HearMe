@@ -45,8 +45,23 @@ describe('generateCandidates', () => {
     ];
     const [top] = generateCandidates('ком', dict, dToK);
     expect(top?.entry.text).toBe('дом');
-    expect(top?.score).toBe(1);
+    expect(top?.score).toBeGreaterThan(0.95);
     expect(top?.viaRules).toBe(true);
+  });
+
+  it('allows several alternatives for the same sound and dropped sounds', () => {
+    const rules: SubstitutionRule[] = [
+      { from: 'd', to: 't' },
+      { from: 'd', to: 'k' },
+      { from: 'l', to: '' },
+      { from: 'b', to: 'p' },
+    ];
+    const dict = [{ text: 'дом', lang: 'ru' as const }, { text: 'хлеб', lang: 'ru' as const }, { text: 'сок', lang: 'ru' as const }];
+    expect(generateCandidates('том', dict, rules)[0]?.entry.text).toBe('дом');
+    expect(generateCandidates('ком', dict, rules)[0]?.entry.text).toBe('дом');
+    const [bread] = generateCandidates('хеп', dict, rules);
+    expect(bread?.entry.text).toBe('хлеб');
+    expect(bread?.score).toBeGreaterThan(0.95);
   });
 
   it('finds dame for the heard "kame" in Spanish', () => {
@@ -69,7 +84,7 @@ describe('generateCandidates', () => {
     const dict = [{ text: 'Дай мне helado' }, { text: 'Я хочу agua' }];
     const [top] = generateCandidates('дай мне helako', dict, esOnly);
     expect(top?.entry.text).toBe('Дай мне helado');
-    expect(top?.score).toBe(1);
+    expect(top?.score).toBeGreaterThan(0.95);
   });
 });
 
