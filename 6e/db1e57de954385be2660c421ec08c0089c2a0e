@@ -1,0 +1,84 @@
+packages/core/package.json
+  s_7aff5110ec49bf::t_1f85ef99a425ac 1-13
+tools/spike/prompts.json
+  s_7aff5110ec49bf::t_37dc6d55d29ed1 1-20
+.env.example
+  s_7aff5110ec49bf::t_fc8b83d328f925 1-8
+packages/core/tsconfig.json
+  s_7aff5110ec49bf::t_b9b0a2f6405dc2 1-4
+.gitignore
+  s_7aff5110ec49bf::t_3a41f9349378cc 1-13
+packages/core/src/candidates.ts
+  s_7aff5110ec49bf::t_2d6d629c20b8c0 6-7,42-49,62,67-69
+  s_7aff5110ec49bf::t_18473a96030115 1-5,8-41,50-61,63-66,70-76
+README.md
+  s_7aff5110ec49bf::t_0a303d4e689239 1-86
+tools/spike/vite.config.ts
+  s_7aff5110ec49bf::t_42ed130d419901 1-70
+packages/core/src/normalize.ts
+  s_7aff5110ec49bf::t_44a0f846df79ee 1-12
+tools/spike/src/recorder.ts
+  s_7aff5110ec49bf::t_83fc77a8f99468 51-55,60-61,64
+  s_7aff5110ec49bf::t_114d3a23ecf149 1-50,56-59,62-63,65-80,86-88,91-160,162-178
+  s_7aff5110ec49bf::t_0759316c13efd4 81-85,89-90
+  s_7aff5110ec49bf::t_b9042b1206363a 161
+tools/spike/src/data.ts
+  s_7aff5110ec49bf::t_421bf226d3f4c0 1-71
+tools/spike/tsconfig.json
+  s_7aff5110ec49bf::t_ad2e0d30690daa 1-8
+packages/core/src/phonetics.ts
+  s_7aff5110ec49bf::t_4a4061e41c9fe9 1-88
+packages/core/test/core.test.ts
+  s_7aff5110ec49bf::t_a79f814c9b2182 66-73
+  s_7aff5110ec49bf::t_9339a8821da8ba 1-65,74-80
+tools/spike/profile.example.json
+  s_7aff5110ec49bf::t_a44bcb2315ee9c 1-7
+packages/core/src/index.ts
+  s_7aff5110ec49bf::t_2889e1907a1c7d 1-4
+tools/spike/src/gemini.ts
+  s_7aff5110ec49bf::t_708d39dbb0079a 1-55,72-83
+  s_7aff5110ec49bf::t_26867567f7eeac 56-71
+tools/spike/src/evaluate.ts
+  s_7aff5110ec49bf::t_ab394d0855f4c7 1-8,10-293,295-313
+  s_7aff5110ec49bf::t_4e309c302e16cb 9,294
+docs/PLAN.md
+  s_7aff5110ec49bf::t_569bd1369adc9d 144-241
+  s_7aff5110ec49bf::t_37ed59be956bc4 248
+  s_7aff5110ec49bf::t_3bc057cf294c8c 141-143
+  s_7aff5110ec49bf::t_aee3af91b36bea 242-247
+  s_7aff5110ec49bf::t_9452d796c8711d 249-251
+  s_7aff5110ec49bf::t_8bd63df4385d0c 1-140,252-278
+tools/spike/package.json
+  s_7aff5110ec49bf::t_9a9d891e1616e2 12,14-18
+  s_7aff5110ec49bf::t_61a154889e1d37 1-11,13,19-20
+packages/core/src/rules.ts
+  s_7aff5110ec49bf::t_29dd410c6cbedb 1-38
+.github/workflows/ci.yml
+  s_7aff5110ec49bf::t_56b73653d13798 1-19
+tools/spike/index.html
+  s_7aff5110ec49bf::t_7b34e1ad2d835b 1-10,12-87
+  s_7aff5110ec49bf::t_b436feae5512f5 11
+tsconfig.base.json
+  s_7aff5110ec49bf::t_65ac55310ed966 1-16
+package.json
+  s_7aff5110ec49bf::t_ef2356f01478f2 17-21
+  s_7aff5110ec49bf::t_b5caa9426752b2 1-16,22-23
+package-lock.json
+  s_7aff5110ec49bf::t_11e7a3abc70ae4 1-2554
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "6edb1e57de954385be2660c421ec08c0089c2a0e",
+  "prompts": {},
+  "sessions": {
+    "s_7aff5110ec49bf": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "28f2eee7-7f29-4ca7-a35a-f6b5db918b3a",
+        "model": "unknown"
+      },
+      "human_author": "Artur Matsulevich <artur.matculevich@t-systems.com>"
+    }
+  }
+}
