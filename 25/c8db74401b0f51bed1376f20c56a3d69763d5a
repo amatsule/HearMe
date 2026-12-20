@@ -1,0 +1,21 @@
+README.md
+  s_7aff5110ec49bf::t_24c82e3e9c2165 23,26
+tools/spike/src/evaluate.ts
+  s_7aff5110ec49bf::t_ea474c6b34fbe9 242-245
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "25c8db74401b0f51bed1376f20c56a3d69763d5a",
+  "prompts": {},
+  "sessions": {
+    "s_7aff5110ec49bf": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "28f2eee7-7f29-4ca7-a35a-f6b5db918b3a",
+        "model": "unknown"
+      },
+      "human_author": "Artur Matsulevich <artur.matculevich@t-systems.com>"
+    }
+  }
+}
