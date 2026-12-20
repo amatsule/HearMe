@@ -1,0 +1,23 @@
+tools/spike/src/recorder.ts
+  s_7aff5110ec49bf::t_5c4ded923eb358 11,40-42
+  s_7aff5110ec49bf::t_71003dc7c30d6a 73-74,98,104-113,116,163-166
+  s_7aff5110ec49bf::t_56fcb3614c054e 167
+tools/spike/index.html
+  s_7aff5110ec49bf::t_775a2c2062b730 41,69
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "1dfbe42167a509e87ec102954eb49d4ed9f5faed",
+  "prompts": {},
+  "sessions": {
+    "s_7aff5110ec49bf": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "28f2eee7-7f29-4ca7-a35a-f6b5db918b3a",
+        "model": "unknown"
+      },
+      "human_author": "Artur Matsulevich <artur.matculevich@t-systems.com>"
+    }
+  }
+}
