@@ -1,0 +1,25 @@
+packages/core/src/rules.ts
+  s_7aff5110ec49bf::t_7968872e97e94c 16
+docs/PLAN.md
+  s_7aff5110ec49bf::t_27e82fe54fd79c 262-279
+packages/core/src/candidates.ts
+  s_7aff5110ec49bf::t_b06948535c577d 2,52-95,97-99,113-116
+packages/core/test/core.test.ts
+  s_7aff5110ec49bf::t_0ca05fbf73d93c 48,52-66,87
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "41d7731d4884aaff73bad5e35473570183c3bbb3",
+  "prompts": {},
+  "sessions": {
+    "s_7aff5110ec49bf": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "28f2eee7-7f29-4ca7-a35a-f6b5db918b3a",
+        "model": "unknown"
+      },
+      "human_author": "Artur Matsulevich <artur.matculevich@t-systems.com>"
+    }
+  }
+}
