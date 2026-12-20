@@ -8,7 +8,7 @@ const ui = {
   tabs: $('tabs'), total: $('total'), progress: $('progress'), target: $('target'), badge: $('badge'),
   custom: $('custom'), customText: $<HTMLInputElement>('customText'), rec: $<HTMLButtonElement>('rec'),
   status: $('status'), prev: $<HTMLButtonElement>('prev'), next: $<HTMLButtonElement>('next'),
-  play: $<HTMLButtonElement>('play'), save: $<HTMLButtonElement>('save'),
+  play: $<HTMLButtonElement>('play'), save: $<HTMLButtonElement>('save'), player: $<HTMLAudioElement>('player'),
 };
 
 const lists: Record<Exclude<Category, 'custom'>, string[]> = prompts;
@@ -37,6 +37,9 @@ function setStatus(text: string, isError = false): void {
 }
 
 function clearTake(): void {
+  ui.player.pause();
+  ui.player.removeAttribute('src');
+  ui.player.hidden = true;
   if (state.takeUrl) URL.revokeObjectURL(state.takeUrl);
   state.take = null;
   state.takeUrl = '';
@@ -67,8 +70,8 @@ function render(): void {
 }
 
 function pickMimeType(): string {
-  // iOS Safari records audio/mp4 (AAC); Chrome/Firefox record WebM/Opus.
-  for (const type of ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm', 'audio/ogg']) {
+  // WebM/Opus where available (Chrome, Firefox, newer Safari), otherwise MP4/AAC (older iOS Safari).
+  for (const type of ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg']) {
     if (MediaRecorder.isTypeSupported(type)) return type;
   }
   return '';
@@ -92,16 +95,25 @@ async function startRecording(): Promise<void> {
   const mimeType = pickMimeType();
   const recorder = new MediaRecorder(state.stream, mimeType ? { mimeType } : undefined);
   const chunks: Blob[] = [];
+  const startedAt = performance.now();
   recorder.ondataavailable = (e) => e.data.size && chunks.push(e.data);
   recorder.onstop = () => {
     clearTimeout(state.timer);
     ui.rec.classList.remove('recording');
     ui.rec.textContent = '● Record';
-    state.take = new Blob(chunks, { type: recorder.mimeType || mimeType });
-    state.takeUrl = URL.createObjectURL(state.take);
+    const seconds = ((performance.now() - startedAt) / 1000).toFixed(1);
+    const take = new Blob(chunks, { type: recorder.mimeType || mimeType });
+    if (take.size < 1000) {
+      setStatus('Nothing was recorded. Check the microphone and try again.', true);
+      return;
+    }
+    state.take = take;
+    state.takeUrl = URL.createObjectURL(take);
+    ui.player.src = state.takeUrl;
+    ui.player.hidden = false;
     ui.play.disabled = false;
     ui.save.disabled = false;
-    setStatus('Listen with ▶ Play, then ✓ Save, or record again.');
+    setStatus(`Recorded ${seconds} s. Listen with ▶ Play, then ✓ Save, or record again.`);
   };
   recorder.start();
   state.recorder = recorder;
@@ -148,7 +160,11 @@ ui.rec.addEventListener('click', () => {
   if (state.recorder?.state === 'recording') state.recorder.stop();
   else void startRecording();
 });
-ui.play.addEventListener('click', () => state.takeUrl && void new Audio(state.takeUrl).play());
+ui.play.addEventListener('click', () => {
+  if (!state.takeUrl) return;
+  ui.player.currentTime = 0;
+  ui.player.play().catch((err: Error) => setStatus(`Playback failed: ${err.name}: ${err.message}`, true));
+});
 ui.save.addEventListener('click', () => void save());
 ui.prev.addEventListener('click', () => { state.index--; clearTake(); render(); });
 ui.next.addEventListener('click', () => { state.index++; clearTake(); render(); });
