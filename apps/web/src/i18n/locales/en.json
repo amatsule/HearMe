@@ -1,0 +1,56 @@
+{
+  "app": { "name": "HearMe", "tagline": "Helps you be understood" },
+  "common": { "loading": "Loading…", "error": "Something went wrong: {{message}}", "back": "Back", "cancel": "Cancel", "save": "Save" },
+  "languages": { "ru": "Russian", "es": "Spanish", "en": "English" },
+  "login": {
+    "title": "Sign in",
+    "email": "Email",
+    "password": "Password",
+    "signIn": "Sign in",
+    "magicLink": "Email me a sign-in link",
+    "magicLinkSent": "Check your email: we sent you a sign-in link.",
+    "forgot": "Forgot password?",
+    "resetSent": "Check your email: we sent you a link to set a new password.",
+    "enterEmail": "Enter your email address first.",
+    "inviteOnly": "HearMe is in a private pilot. Accounts are created by invitation."
+  },
+  "setPassword": {
+    "title": "Choose your password",
+    "hint": "At least 8 characters.",
+    "password": "New password",
+    "confirm": "Repeat password",
+    "tooShort": "The password must have at least 8 characters.",
+    "mismatch": "The passwords do not match.",
+    "save": "Save password"
+  },
+  "profiles": {
+    "title": "Who is speaking?",
+    "empty": "No profiles yet. Add your child to get started.",
+    "add": "Add child",
+    "edit": "Edit",
+    "age_one": "{{count}} year",
+    "age_other": "{{count}} years"
+  },
+  "profileForm": {
+    "titleNew": "New child profile",
+    "titleEdit": "Edit profile",
+    "name": "Name",
+    "avatar": "Avatar",
+    "birthYear": "Year of birth",
+    "languages": "Languages he or she speaks",
+    "defaultLanguage": "Main language",
+    "needLanguage": "Choose at least one language.",
+    "delete": "Delete profile",
+    "deleteConfirm": "Delete {{name}} and all of their words and recordings? This cannot be undone."
+  },
+  "speak": {
+    "title": "Speak",
+    "comingSoon": "The speaking screen arrives in the next phase. For now you can manage profiles."
+  },
+  "settings": {
+    "title": "Settings",
+    "uiLanguage": "App language",
+    "signedInAs": "Signed in as {{email}}",
+    "signOut": "Sign out"
+  }
+}

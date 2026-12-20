@@ -245,8 +245,8 @@ RLS rule: a user can access rows only for profiles where they are listed in `pro
 
 | Phase | Goal | Main deliverables | Est.* |
 |---|---|---|---|
-| **0. Feasibility spike** *(tooling ready, see README)* | Prove that the AI understands *him* in ru and es | A simple recording page **opened on his iPhone**, plus a script. Record about 40 words **and short phrases** in **each** language, plus about **10 mixed ru+es sentences**. Check that iOS `audio/mp4` is accepted by Gemini. Compare: (A) one Gemini call with audio in and interpretation out, (B) verbatim transcription + rules + Gemini re-ranking, (C) optionally a phoneme model (wav2vec2-xlsr IPA). Measure top-1 and top-3 accuracy, latency and cost per language. Write a decision report. | 1 wk |
-| **1. Foundation** | Accounts, profiles, sync | Private GitHub monorepo, GitHub Actions CI, Vercel deploy, PWA shell, i18n (ru/es/en), Supabase project (EU), schema + RLS, invite-only login, profile management, deployment to a test URL | 1–2 wk |
+| **0. Feasibility spike** ✅ *done 2026-12-20* | Prove that the AI understands *him* in ru and es | A simple recording page **opened on his iPhone**, plus a script. Record about 40 words **and short phrases** in **each** language, plus about **10 mixed ru+es sentences**. Check that iOS `audio/mp4` is accepted by Gemini. Compare: (A) one Gemini call with audio in and interpretation out, (B) verbatim transcription + rules + Gemini re-ranking, (C) optionally a phoneme model (wav2vec2-xlsr IPA). Measure top-1 and top-3 accuracy, latency and cost per language. Write a decision report. | 1 wk |
+| **1. Foundation** ✅ *built 2026-12-20, cloud deploy pending* | Accounts, profiles, sync | Private GitHub monorepo, GitHub Actions CI, Vercel deploy, PWA shell, i18n (ru/es/en), Supabase project (EU), schema + RLS, invite-only login, profile management, deployment to a test URL | 1–2 wk |
 | **2. Dictionary** | Caregivers can build the database | Bilingual dictionary editor, concepts/translations, pictures, audio samples, CSV import + starter pack, sound-rule editor | 1–2 wk |
 | **3. Speak & Translate** | Core value | `interpret` Edge Function (chosen approach from Phase 0), child UI (speak, choose, say it, fix it), language switch, TTS, quick phrases, PIN lock | 2 wk |
 | **4. Learning loop** | Improves with use | Utterance log, correction flow, history review, rule suggestions and statistics, few-shot example selection, accuracy dashboard | 1–2 wk |
@@ -284,7 +284,12 @@ Findings:
 - His substitutions are **the same in both languages**, so rules default to "all
   languages". The profile stays private (`tools/spike/data/profile.json`, not committed).
 - Results come from 40 samples per language, so the numbers vary by about ±7 %.
-- Still to do: the mixed ru+es sentences and spontaneous (Custom) phrases.
+
+**Phase 0 decision (2026-12-20): GO** with approach B + `gemini-3.5-flash-lite`.
+Known limitation: the test only measured words from a closed list of about 90 phrases.
+Understanding **open vocabulary** (words not in his dictionary) was much weaker (A0 ≈ 15–50 %).
+Phase 3 therefore adds a **general lexicon** (the 5–10k most frequent ru/es words) to
+candidate generation, and re-tests with mixed and spontaneous phrases before the pilot.
 
 ## 11. Success criteria (pilot)
 

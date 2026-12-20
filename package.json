@@ -3,6 +3,7 @@
   "private": true,
   "type": "module",
   "workspaces": [
+    "apps/*",
     "packages/*",
     "tools/*"
   ],
@@ -13,10 +14,18 @@
     "typecheck": "npm run typecheck --workspaces --if-present",
     "test": "npm run test --workspaces --if-present",
     "spike:record": "npm run record -w @hearme/spike",
-    "spike:eval": "npm run eval -w @hearme/spike --"
+    "spike:eval": "npm run eval -w @hearme/spike --",
+    "dev": "npm run dev -w @hearme/web",
+    "build": "npm run build -w @hearme/web",
+    "db:start": "supabase start",
+    "db:stop": "supabase stop",
+    "db:reset": "supabase db reset",
+    "db:test": "supabase test db",
+    "db:types": "supabase gen types typescript > apps/web/src/lib/database.types.ts"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
+    "supabase": "^3.7.0",
     "typescript": "^7.1.2",
     "vitest": "^5.1.2"
   }

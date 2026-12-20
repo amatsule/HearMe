@@ -1,0 +1,56 @@
+{
+  "app": { "name": "HearMe", "tagline": "Te ayuda a que te entiendan" },
+  "common": { "loading": "Cargando…", "error": "Algo salió mal: {{message}}", "back": "Atrás", "cancel": "Cancelar", "save": "Guardar" },
+  "languages": { "ru": "Ruso", "es": "Español", "en": "Inglés" },
+  "login": {
+    "title": "Iniciar sesión",
+    "email": "Correo electrónico",
+    "password": "Contraseña",
+    "signIn": "Entrar",
+    "magicLink": "Enviarme un enlace para entrar",
+    "magicLinkSent": "Revisa tu correo: te enviamos un enlace para entrar.",
+    "forgot": "¿Olvidaste la contraseña?",
+    "resetSent": "Revisa tu correo: te enviamos un enlace para crear una nueva contraseña.",
+    "enterEmail": "Primero escribe tu correo electrónico.",
+    "inviteOnly": "HearMe está en un piloto privado. Las cuentas se crean por invitación."
+  },
+  "setPassword": {
+    "title": "Elige tu contraseña",
+    "hint": "Al menos 8 caracteres.",
+    "password": "Nueva contraseña",
+    "confirm": "Repite la contraseña",
+    "tooShort": "La contraseña debe tener al menos 8 caracteres.",
+    "mismatch": "Las contraseñas no coinciden.",
+    "save": "Guardar contraseña"
+  },
+  "profiles": {
+    "title": "¿Quién habla?",
+    "empty": "Aún no hay perfiles. Añade a tu hijo o hija para empezar.",
+    "add": "Añadir niño/a",
+    "edit": "Editar",
+    "age_one": "{{count}} año",
+    "age_other": "{{count}} años"
+  },
+  "profileForm": {
+    "titleNew": "Nuevo perfil",
+    "titleEdit": "Editar perfil",
+    "name": "Nombre",
+    "avatar": "Avatar",
+    "birthYear": "Año de nacimiento",
+    "languages": "Idiomas que habla",
+    "defaultLanguage": "Idioma principal",
+    "needLanguage": "Elige al menos un idioma.",
+    "delete": "Eliminar perfil",
+    "deleteConfirm": "¿Eliminar a {{name}} con todas sus palabras y grabaciones? No se puede deshacer."
+  },
+  "speak": {
+    "title": "Hablar",
+    "comingSoon": "La pantalla para hablar llegará en la siguiente fase. Por ahora puedes gestionar los perfiles."
+  },
+  "settings": {
+    "title": "Ajustes",
+    "uiLanguage": "Idioma de la aplicación",
+    "signedInAs": "Has iniciado sesión como {{email}}",
+    "signOut": "Cerrar sesión"
+  }
+}
